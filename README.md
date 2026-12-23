@@ -37,7 +37,7 @@ No assets are bundled. Use a fresh output filename and keep reports private.
 Hou, Feng, Hua, Luo, Zhang and Li, [IBD-PSC](https://arxiv.org/abs/2405.09786),
 ICML 2024. Related implementation: [backdoor-toolbox](https://github.com/vtu81/backdoor-toolbox/blob/main/other_defenses_tool_box/IBD_PSC.py).
 This is a rewritten adaptation of the GBD evaluation, with separate calibration
-and paired test data. Redistribution rights remain under review.
+and paired test data. The maintainer authorized publication of this standalone adaptation. The cited upstream repository did not provide an explicit license when checked; no upstream license or additional licensing grant is asserted.
 
 Scale the last k BatchNorm2d affine weights and biases by 1.5 until clean
 calibration error exceeds 60%, stopping at one fewer than all layers. Average

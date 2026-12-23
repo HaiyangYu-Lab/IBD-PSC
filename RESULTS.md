@@ -39,3 +39,30 @@ models. The small checkpoint sample, shared controls and shared images limit
 generalization. This CPU evaluation tests the adaptation; the paper studies
 input detection. Exact numerical reproduction requires private checkpoints
 and paired inputs. No statistical significance claim is made.
+
+## Follow-up: checkpoint-specific trigger compatibility
+
+A separate development/validation/test protocol compared the same detector on
+identical held-out models and image pairs, with the supplied BadNets probe versus
+the identical patch positioned according to its checkpoint training metadata.
+Each test condition uses eight positive and eight benign models, 128 separate
+clean calibration rows and 256 evaluation pairs. No detector cutoff changed.
+
+| Condition | Model AUROC, stored | Model AUROC, matched | Input AUROC, matched or unchanged | TP / 8 | FP / 8 |
+|---|---:|---:|---:|---:|---:|
+| BadNets | .4063 | .9219 | .8381 | 7 | 0 |
+| AdaptiveBlend | .5938 | .5938 | .7009 | 5 | 2 |
+| BPP | 1.0000 | 1.0000 | .7347 | 4 | 0 |
+| ReFool | .8438 | .8438 | .8052 | 5 | 1 |
+| SIG | .7656 | .7656 | .7169 | 5 | 1 |
+| WaNet | 1.0000 | 1.0000 | .9402 | 8 | 0 |
+
+BadNets input AUROC rose from .4983 to .8381; target response rose from .0264
+to .7803. Five other conditions used identical inputs and scores. The matching
+requires known training metadata and does not establish blind checkpoint detection.
+One BadNets model remained undetected, and the development-set ranking regressed.
+Use aligned, model-ready tensors and verify trigger placement and target response
+before interpreting the score; for different model-specific probes, run the CLI
+separately for each benign/positive pair with one ID and the corresponding test
+file, then aggregate checkpoint scores across pairs. The follow-up used a private
+partitioned evaluation harness and private weights, not a new detector version.
